@@ -44,4 +44,8 @@ public class TaskService {
     public Page<Task> findAll(Pageable pageable) {
         return taskRepository.findAll(pageable);
     }
+
+    public Page<Task> findByCompleted(boolean completed, Pageable pageable) {
+        return taskRepository.findByCompleted(completed, pageable);
+    }
 }

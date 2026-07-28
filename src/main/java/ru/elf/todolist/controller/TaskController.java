@@ -25,11 +25,6 @@ public class TaskController {
         this.taskMapper = taskMapper;
     }
 
-//    @GetMapping
-//    public @ResponseBody Iterable<Task> getAllTasks() {
-//        return taskService.getAllTasks();
-//    }
-
     @PostMapping("/add")
     public @ResponseBody Task addTask(@RequestBody @Valid TaskDTO taskDTO) {
         Task task = taskMapper.dtoToEntity(taskDTO);
@@ -64,10 +59,17 @@ public class TaskController {
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "5") int size,
             @RequestParam(defaultValue = "id") String sortBy,
-            @RequestParam(defaultValue = "true") boolean ascending) {
+            @RequestParam(defaultValue = "true") boolean ascending,
+            @RequestParam(required = false) Boolean completed) {
 
         Sort sort = ascending ? Sort.by(sortBy).ascending() : Sort.by(sortBy).descending();
         Pageable pageable = PageRequest.of(page, size, sort);
-        return taskService.findAll(pageable);
+
+        if (completed != null) {
+            return taskService.findByCompleted(completed, pageable);
+        }
+        else {
+            return taskService.findAll(pageable);
+        }
     }
 }
